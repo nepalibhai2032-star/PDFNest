@@ -369,9 +369,92 @@ async function compressPDF(){runTool("compressStatus",async()=>{
  const img=await out.embedJpg(await jpg.arrayBuffer()),page=out.addPage([img.width,img.height]);page.drawImage(img,{x:0,y:0,width:img.width,height:img.height});
  });
  downloadBytes(await out.save(),"PDFNest-Compressed.pdf");status("compressStatus","✅ Compressed PDF created. Note: pages are images, not selectable text.");
-});}async function pdfToWord(){
-runTool("pdfWordStatus",async()=>{
+});}
 
+async function pdfToWord(){
+  runTool("pdfWordStatus", async()=>{
+
+    const file = getFile("pdfWordFile");
+
+    if(!window.pdfjsLib){
+      throw Error("PDF library did not load.");
+    }
+
+    if(!window.docx){
+      throw Error("Word library did not load.");
+    }
+
+    status("pdfWordStatus","⏳ Reading PDF...");
+
+    const pdf = await pdfjsLib.getDocument({
+      data: await file.arrayBuffer()
+    }).promise;
+
+    const paragraphs = [];
+
+    for(let i=1; i<=pdf.numPages; i++){
+
+      const page = await pdf.getPage(i);
+      const content = await page.getTextContent();
+
+      let pageText = "";
+
+      for(const item of content.items){
+        if(!item.str) continue;
+
+        pageText += item.str;
+        pageText += item.hasEOL ? "\n" : " ";
+      }
+
+      pageText = pageText
+        .replace(/[ \t]+\n/g,"\n")
+        .trim();
+
+      if(pageText){
+        paragraphs.push(
+          new docx.Paragraph({
+            children: [
+              new docx.TextRun({
+                text: pageText
+              })
+            ]
+          })
+        );
+      }
+    }
+
+    if(paragraphs.length === 0){
+      throw Error(
+        "No selectable text found. This PDF may need OCR."
+      );
+    }
+
+    status(
+      "pdfWordStatus",
+      "⏳ Creating Word document..."
+    );
+
+    const documentFile = new docx.Document({
+      sections: [{
+        children: paragraphs
+      }]
+    });
+
+    const blob = await docx.Packer.toBlob(documentFile);
+
+    downloadBytes(
+      await blob.arrayBuffer(),
+      "PDFNest-Converted.docx",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    );
+
+    status(
+      "pdfWordStatus",
+      "✅ Word document created successfully!"
+    );
+
+  });
+}
 const file=getFile("pdfWordFile");
 
 if(!window.pdfjsLib){
