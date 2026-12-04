@@ -410,13 +410,14 @@ text=text.replace(/[ \t]+\n/g,"\n").trim();
 
 if(text){
 paragraphs.push(
-new docx.Paragraph({
-text:text
-})
+  new docx.Paragraph({
+    children: [
+      new docx.TextRun({
+        text: text
+      })
+    ]
+  })
 );
-}
-
-}
 
 if(!paragraphs.length){
 throw Error("No selectable text found. This PDF may need OCR.");
