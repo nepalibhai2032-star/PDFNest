@@ -16,7 +16,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
 <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
-<script 
+
 <style>
 :root{--purple:#7028e4;--purple2:#a45cff;--bg:#f7f5ff;--card:#fff;--text:#211936;--muted:#716a82;--border:#e8e1f5;--shadow:0 10px 30px #42118e12}
 *{box-sizing:border-box}
@@ -227,7 +227,6 @@ Original formatting may not be preserved.
 
 <script>
 if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";}
-<script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
 const $=id=>document.getElementById(id);
 function toast(msg){const t=$("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",3000);}
 function status(id,msg){$(id).textContent=msg;}
