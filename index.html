@@ -109,9 +109,19 @@ footer a{color:var(--primary);text-decoration:none;margin:0 7px}
     <div class="tool" data-category="pdf" data-name="page numbers"><div class="tool-icon">🔢</div><h3>Page Numbers</h3><p>Add page numbers to your PDF.</p><button data-tool="numbers" type="button">Open Tool</button></div>
     <div class="tool" data-category="pdf" data-name="watermark"><div class="tool-icon">💧</div><h3>Watermark PDF</h3><p>Add text watermark to PDF pages.</p><button data-tool="watermark" type="button">Open Tool</button></div>
     <div class="tool" data-category="pdf" data-name="pdf to word"><div class="tool-icon">📝</div><h3>PDF to Word</h3><p>Extract selectable text into a DOCX document. Complex layout may change.</p><button data-tool="pdfword" type="button">Open Tool</button></div>
-    <div class="tool" data-category="pdf" data-name="protect pdf"><div class="tool-icon">🔒</div><h3>Protect PDF</h3><p>Secure password encryption is not available in this build.</p><button data-tool="unavailable" type="button">Details</button></div>
-    <div class="tool" data-category="pdf" data-name="unlock pdf"><div class="tool-icon">🔓</div><h3>Unlock PDF</h3><p>Password removal is not available in this build.</p><button data-tool="unavailable" type="button">Details</button></div>
-  </div>
+   <div class="tool" data-category="pdf" data-name="protect pdf">
+<div class="tool-icon">🔒</div>
+<h3>Protect PDF</h3>
+<p>Add a password to protect your PDF with AES-256 encryption.</p>
+<button data-tool="protect" type="button">Open Tool</button>
+</div>
+
+<div class="tool" data-category="pdf" data-name="unlock pdf">
+<div class="tool-icon">🔓</div>
+<h3>Unlock PDF</h3>
+<p>Remove PDF password protection using the correct password.</p>
+<button data-tool="unlock" type="button">Open Tool</button>
+</div>
 
   <h2 class="section-title image-heading">Image Tools</h2>
   <div class="tools-grid" id="imageTools">
@@ -142,8 +152,8 @@ function showStatus(message,type=""){statusBox.textContent=message;statusBox.cla
 function fileInput(multiple=false,accept=".pdf"){return `<input class="file-input" id="toolFiles" type="file" accept="${accept}" ${multiple?"multiple":""}>`;}
 function openTool(tool){
  currentTool=tool;panel.classList.add("show");panel.scrollIntoView({behavior:"smooth",block:"start"});
- const names={merge:"Merge PDF",split:"Split PDF",compress:"Compress PDF",pdfjpg:"PDF to JPG",jpgpdf:"JPG to PDF",rotate:"Rotate PDF",delete:"Delete PDF Pages",extract:"Extract PDF Pages",rearrange:"Rearrange PDF Pages",numbers:"Add Page Numbers",watermark:"Watermark PDF",pdfword:"PDF to Word",resize:"Image Resize",imagecompress:"Image Compress",unavailable:"Feature Information"};
- panelTitle.textContent=names[tool]||"PDFNest Tool";let html="";
+ const protect:"Protect PDF",unlock:"Unlock PDF"{merge:"Merge PDF",split:"Split PDF",compress:"Compress PDF",pdfjpg:"PDF to JPG",jpgpdf:"JPG to PDF",rotate:"Rotate PDF",delete:"Delete PDF Pages",extract:"Extract PDF Pages",rearrange:"Rearrange PDF Pages",numbers:"Add Page Numbers",watermark:"Watermark PDF",pdfword:"PDF to Word",resize:"Image Resize",imagecompress:"Image Compress",unavailable:"Feature Information"};
+ panelTitle.textContent=names[else if(tool==="pdfword"){]||"PDFNest Tool";let html="";
  if(tool==="merge"){html=`<p>Select at least two PDF files.</p>${fileInput(true)}<button id="runTool" type="button">Merge PDFs</button>`;}
  else if(["split","extract","delete"].includes(tool)){html=`<p>${tool==="split"?"Selected pages will be saved as separate PDF files inside one ZIP.":"Enter page numbers. Example: 1,3,5-7"}</p>${fileInput()}<label>Page numbers</label><input class="option-input" id="pageNumbers" placeholder="Example: 1,3,5-7"><button id="runTool" type="button">${tool==="delete"?"Delete Pages":tool==="split"?"Split into PDFs":"Create PDF"}</button>`;}
  else if(tool==="compress"){html=`<p>This tool rasterizes PDF pages to reduce size. Text will no longer be selectable and quality may change.</p>${fileInput()}<label>Image quality</label><select class="option-input" id="quality"><option value="0.45">Smaller file</option><option value="0.65" selected>Normal</option><option value="0.82">Higher quality</option></select><button id="runTool" type="button">Compress PDF</button>`;}
